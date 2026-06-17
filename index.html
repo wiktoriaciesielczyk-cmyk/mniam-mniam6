@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mniam Mniam</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#111;
+color:white;
+}
+
+header{
+background:#000;
+padding:30px;
+text-align:center;
+}
+
+header img{
+width:220px;
+max-width:90%;
+border-radius:20px;
+}
+
+header h1{
+font-size:50px;
+color:#ffb300;
+margin-top:15px;
+}
+
+header p{
+color:#ccc;
+margin-top:10px;
+}
+
+section{
+padding:30px 20px;
+max-width:1200px;
+margin:auto;
+}
+
+h2{
+text-align:center;
+color:#ffb300;
+font-size:38px;
+margin-bottom:25px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:20px;
+}
+
+.card{
+background:#222;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,.4);
+}
+
+.card h3{
+color:#ffb300;
+margin-bottom:15px;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px 0;
+border-bottom:1px solid #333;
+}
+
+.item:last-child{
+border-bottom:none;
+}
+
+button{
+background:#ffb300;
+color:black;
+border:none;
+padding:8px 15px;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#ffc933;
+}
+
+#cart{
+position:fixed;
+right:20px;
+bottom:20px;
+background:#ffb300;
+color:black;
+padding:15px 20px;
+border-radius:50px;
+font-weight:bold;
+cursor:pointer;
+z-index:999;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<img src="logo.png" alt="Logo Mniam Mniam">
+
+<h1>Mniam Mniam</h1>
+
+<p>Jedzenie na miejscu i na wynos</p>
+
+</header>
+
+<section>
+
+<h2>🍔 Dania na Ciepło</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Burgery</h3>
+
+<div class="item">
+<span>Burger wołowina - 18 zł</span>
+<button onclick="addToCart('Burger wołowina',18)">
+Dodaj
+</button>
+</div>
+
+<div class="item">
+<span>Burger kurczak - 17 zł</span>
+<button onclick="addToCart('Burger kurczak',17)">
+Dodaj
+</button>
+</div>
+
+<div class="item">
+<span>Smash Burger - 24 zł</span>
+<button onclick="addToCart('Smash Burger',24)">
+Dodaj
+</button>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Kebaby</h3>
+
+<div class="item">
+<span>Kebab wołowina - 18 zł</span>
+<button onclick="addToCart('Kebab wołowina',18)">
+Dodaj
+</button>
+</div>
+
+<div class="item">
+<span>Kebab kurczak - 17 zł</span>
+<button onclick="addToCart('Kebab kurczak',17)">
+Dodaj
+</button>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Hot Dogi</h3>
+
+<div class="item">
+<span>Hot Dog - 8 zł</span>
+<button onclick="addToCart('Hot Dog',8)">
+Dodaj
+</button>
+</div>
+
+<div class="item">
+<span>Hot Dog amerykański - 12 zł</span>
+<button onclick="addToCart('Hot Dog amerykański',12)">
+Dodaj
+</button>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Zapiekanki</h3>
+
+<div class="item">
+<span>Zapiekanka tradycyjna - 14 zł</span>
+<button onclick="addToCart('Zapiekanka tradycyjna',14)">
+Dodaj
+</button>
+</div>
+
+<div class="item">
+<span>Zapiekanka hawajska - 15 zł</span>
+<button onclick="addToCart('Zapiekanka hawajska',15)">
+Dodaj
+</button>
+</div>
+
+<div class="item">
+<span>Zapiekanka włoska - 18 zł</span>
+<button onclick="addToCart('Zapiekanka włoska',18)">
+Dodaj
+</button>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Frytki i dodatki</h3>
+
+<div class="item">
+<span>Frytki małe - 6 zł</span>
+<button onclick="addToCart('Frytki małe',6)">
+Dodaj
+</button>
+</div>
+
+<div class="item">
+<span>Frytki duże - 9 zł</span>
+<button onclick="addToCart('Frytki duże',9)">
+Dodaj
+</button>
+</div>
+
+<div class="item">
+<span>Cheese Bacon Fries - 13 zł</span>
+<button onclick="addToCart('Cheese Bacon Fries',13)">
+Dodaj
+</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section>
+
+<h2>🥤 Napoje</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Herbaty</h3>
+
+<div class="item">
+<span>Herbata czarna - 5 zł</span>
+<button onclick="addToCart('Herbata czarna',5)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Herbata zielona - 5 zł</span>
+<button onclick="addToCart('Herbata zielona',5)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Herbata owocowa - 7 zł</span>
+<button onclick="addToCart('Herbata owocowa',7)">Dodaj</button>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Kawy</h3>
+
+<div class="item">
+<span>Espresso - 5 zł</span>
+<button onclick="addToCart('Espresso',5)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Americano - 7 zł</span>
+<button onclick="addToCart('Americano',7)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Latte - 10 zł</span>
+<button onclick="addToCart('Latte',10)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Mrożone Latte - 12 zł</span>
+<button onclick="addToCart('Mrożone Latte',12)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Mrożone Americano - 9 zł</span>
+<button onclick="addToCart('Mrożone Americano',9)">Dodaj</button>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Smoothie</h3>
+
+<div class="item">
+<span>Bananowe - 9 zł</span>
+<button onclick="addToCart('Smoothie bananowe',9)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Truskawkowe - 9 zł</span>
+<button onclick="addToCart('Smoothie truskawkowe',9)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Bananowo-truskawkowe - 10 zł</span>
+<button onclick="addToCart('Smoothie bananowo-truskawkowe',10)">Dodaj</button>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Matcha</h3>
+
+<div class="item">
+<span>Matcha tradycyjna - 11 zł</span>
+<button onclick="addToCart('Matcha tradycyjna',11)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Matcha truskawkowa - 12 zł</span>
+<button onclick="addToCart('Matcha truskawkowa',12)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Matcha bananowo-czekoladowa - 13 zł</span>
+<button onclick="addToCart('Matcha bananowo-czekoladowa',13)">Dodaj</button>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Shake</h3>
+
+<div class="item">
+<span>Shake waniliowy - 10 zł</span>
+<button onclick="addToCart('Shake waniliowy',10)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Shake truskawkowy - 10 zł</span>
+<button onclick="addToCart('Shake truskawkowy',10)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Shake czekoladowy - 10 zł</span>
+<button onclick="addToCart('Shake czekoladowy',10)">Dodaj</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>🍨 Desery</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Lody</h3>
+
+<div class="item">
+<span>Gałka lodów - 4 zł</span>
+<button onclick="addToCart('Gałka lodów',4)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Deser lodowy mały - 12 zł</span>
+<button onclick="addToCart('Deser lodowy mały',12)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Deser lodowy duży - 15 zł</span>
+<button onclick="addToCart('Deser lodowy duży',15)">Dodaj</button>
+</div>
+
+<br>
+
+<label>Smak deseru lodowego:</label>
+
+<select id="smakLoda">
+<option>Czekoladowy</option>
+<option>Truskawkowy</option>
+<option>Oreo</option>
+</select>
+
+</div>
+
+<div class="card">
+
+<h3>🧇 Gofr</h3>
+
+<p>Cena podstawowa: 8 zł</p>
+
+<br>
+
+<label>
+<input type="checkbox" id="cukier">
+Cukier puder (+1 zł)
+</label>
+
+<br><br>
+
+<label>
+<input type="checkbox" id="owoce">
+Owoce (+2 zł)
+</label>
+
+<br><br>
+
+<label>
+<input type="checkbox" id="smietana">
+Bita śmietana (+1 zł)
+</label>
+
+<br><br>
+
+<label>
+<input type="checkbox" id="czekolada">
+Sos czekoladowy (+1 zł)
+</label>
+
+<br><br>
+
+<label>
+<input type="checkbox" id="truskawka">
+Sos truskawkowy (+1 zł)
+</label>
+
+<br><br>
+
+<button onclick="dodajGofra()">
+Dodaj Gofra
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>⭐ Zestawy</h2>
+
+<div class="card">
+
+<div class="item">
+<span>Burger wołowina + frytki małe + napój - 27 zł</span>
+<button onclick="addToCart('Zestaw 1',27)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Kebab kurczak + napój + lód - 25 zł</span>
+<button onclick="addToCart('Zestaw 2',25)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Smash Burger + frytki małe + napój - 34 zł</span>
+<button onclick="addToCart('Zestaw 3',34)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Hot Dog amerykański + frytki małe + napój - 20 zł</span>
+<button onclick="addToCart('Zestaw 4',20)">Dodaj</button>
+</div>
+
+<div class="item">
+<span>Zapiekanka tradycyjna + napój + lód - 21 zł</span>
+<button onclick="addToCart('Zestaw 5',21)">Dodaj</button>
+</div>
+
+</div>
+
+</section>
+<div id="cart" onclick="openCart()">
+🛒 Koszyk (<span id="count">0</span>)
+</div>
+
+<div id="cartBox" style="
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#222;
+padding:25px;
+width:90%;
+max-width:550px;
+border-radius:15px;
+z-index:1000;
+max-height:80vh;
+overflow:auto;
+">
+
+<h2>🛒 Twój koszyk</h2>
+
+<div id="cartItems"></div>
+
+<br>
+
+<h3>Razem: <span id="total">0</span> zł</h3>
+
+<br>
+
+<h3>Sposób odbioru</h3>
+
+<label>
+<input type="radio" name="odbior" value="Na miejscu" checked>
+🍽️ Na miejscu
+</label>
+
+<br><br>
+
+<label>
+<input type="radio" name="odbior" value="Na wynos">
+🥡 Na wynos
+</label>
+
+<br><br>
+
+<button onclick="sendSMS()">
+📱 Zamów przez SMS
+</button>
+
+<br><br>
+
+<button onclick="closeCart()">
+Zamknij
+</button>
+
+</div>
+
+<section>
+
+<h2>💳 Płatność BLIK</h2>
+
+<div class="card">
+
+<h3>Numer BLIK</h3>
+
+<p style="font-size:32px;color:#ffb300;text-align:center;">
+790 879 968
+</p>
+
+<p style="text-align:center;">
+Po złożeniu zamówienia możesz opłacić je BLIK na ten numer.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>📞 Kontakt</h2>
+
+<div class="card">
+
+<p><strong>Telefon:</strong> 790 879 968</p>
+
+<br>
+
+<p><strong>Email:</strong> kubat2011@interia.pl</p>
+
+<br>
+
+<p>
+<strong>Adres:</strong><br>
+Cicha 11<br>
+Grocholice<br>
+97-400 Bełchatów<br>
+Polska
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>📍 Lokalizacja</h2>
+
+<iframe
+src="https://maps.google.com/maps?q=Cicha%2011%20Belchatow&t=&z=15&ie=UTF8&iwloc=&output=embed"
+width="100%"
+height="400"
+style="border:none;border-radius:15px;">
+</iframe>
+
+</section>
+<script>
+
+let cart = [];
+let total = 0;
+
+function addToCart(name, price){
+
+cart.push({
+name:name,
+price:price
+});
+
+total += price;
+
+document.getElementById("count").innerText = cart.length;
+
+}
+
+function openCart(){
+
+document.getElementById("cartBox").style.display = "block";
+
+let html = "";
+
+cart.forEach(item=>{
+
+html += `
+<div style="
+padding:10px;
+border-bottom:1px solid #444;
+">
+${item.name} - ${item.price} zł
+</div>
+`;
+
+});
+
+document.getElementById("cartItems").innerHTML = html;
+
+document.getElementById("total").innerText = total;
+
+}
+
+function closeCart(){
+
+document.getElementById("cartBox").style.display = "none";
+
+}
+
+function dodajGofra(){
+
+let cena = 8;
+
+let dodatki = [];
+
+if(document.getElementById("cukier").checked){
+cena += 1;
+dodatki.push("cukier puder");
+}
+
+if(document.getElementById("owoce").checked){
+cena += 2;
+dodatki.push("owoce");
+}
+
+if(document.getElementById("smietana").checked){
+cena += 1;
+dodatki.push("bita śmietana");
+}
+
+if(document.getElementById("czekolada").checked){
+cena += 1;
+dodatki.push("sos czekoladowy");
+}
+
+if(document.getElementById("truskawka").checked){
+cena += 1;
+dodatki.push("sos truskawkowy");
+}
+
+let nazwa = "Gofr";
+
+if(dodatki.length > 0){
+nazwa += " (" + dodatki.join(", ") + ")";
+}
+
+cart.push({
+name:nazwa,
+price:cena
+});
+
+total += cena;
+
+document.getElementById("count").innerText = cart.length;
+
+alert("Dodano do koszyka");
+
+}
+
+function sendSMS(){
+
+if(cart.length === 0){
+
+alert("Koszyk jest pusty");
+
+return;
+
+}
+
+let odbior =
+document.querySelector('input[name="odbior"]:checked').value;
+
+let text = "Zamówienie:%0A%0A";
+
+cart.forEach(item=>{
+
+text += item.name + " - " + item.price + " zł%0A";
+
+});
+
+text += "%0A";
+text += "Odbiór: " + odbior + "%0A";
+text += "Razem: " + total + " zł";
+
+window.location.href =
+"sms:790879968?body=" + text;
+
+}
+
+</script>
+
+</body>
+</html>
